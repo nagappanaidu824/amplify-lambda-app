@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Amplify + Lambda App</title>
+</head>
+<body>
+  <h2>Welcome to Amplify!</h2>
+  <button onclick="fetchMessage()">Call Lambda</button>
+  <p id="response"></p>
+
+  <script>
+    async function fetchMessage() {
+      const res = await fetch("https://your-api-id.execute-api.region.amazonaws.com/hello");
+      const data = await res.json();
+      document.getElementById("response").innerText = data.message;
+    }
+  </script>
+</body>
+</html>
+
